@@ -1,0 +1,133 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:c="http://java.sun.com/jstl/core"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions"
+	template="/common/standardLayout.xhtml">
+	<ui:define name="content">
+		<h:form id="templateOneDataRegistrationForm" >
+			<h1  style="color:#006ECC; padding-left:10px;">
+				<h:outputText  value="#{templateOneDetailAction.title}" />
+			</h1>
+			<p:messages globalOnly="true" showDetail="true" showSummary="true" closable="true" />
+			<p:separator styleClass="color:#006ECC"></p:separator>
+			<br></br>
+			<p:panelGrid id="basicInformationGrid" columns="2"
+				columnClasses="width-20, width-80" layout="grid">
+				
+						<p:outputLabel value="Code" />
+
+				<h:outputText id="code" value="Description" />
+
+				<p:outputLabel value="Description" />
+				
+					<h:outputText id="desc"
+						value="#{templateOneDetailAction.templateOneData.desc}" />
+					
+					
+				
+				
+				<p:outputLabel value="Date" />
+				
+					<h:outputText id="date"
+						value="#{templateOneDetailAction.templateOneData.settingDateInDateFormat}" />
+				
+				<p:outputLabel value="No Of Houses"
+					 />
+				<h:outputText id="noOfHouse"
+						value="#{templateOneDetailAction.templateOneData.noOfHouse}" />
+				
+				<p:outputLabel value="No Of Household"
+					 />
+				<h:outputText id="noOfHouseHold"
+						value="#{templateOneDetailAction.templateOneData.noOfHouseHold}" />
+													
+			</p:panelGrid>
+			
+	
+			<p:panel id="basicInformationGrid1" >
+			
+			<h3 style="color:#006ECC">
+				<h:outputText  value="Population Less Than 5 Years Old" />
+			</h3>
+			
+			<h:panelGrid columns="2" columnClasses="width-8, width-30">			
+			<p:outputLabel styleClass="width-50"  value="Male"/>				
+				<h:outputText id="lessThan5Male"
+						value="#{templateOneDetailAction.templateOneData.maleLessthan5YearsCount}" />
+				
+				<p:outputLabel styleClass="width-50"  value="Female"/>				
+				<h:outputText id="lessThan5Female"
+						value="#{templateOneDetailAction.templateOneData.femaleLessthan5YearsCount}" />
+			</h:panelGrid>
+			<h3 style="color:#006ECC">
+				<h:outputText  value="Population Between 5 And 18 Years Old" />
+			</h3>
+			
+			<h:panelGrid columns="2" columnClasses="width-8, width-30">
+			
+			<p:outputLabel styleClass="width-50"  value="Male"/>				
+				<h:outputText id="maleBtw5And18"
+						value="#{templateOneDetailAction.templateOneData.male5T18Count}" />
+				
+			<p:outputLabel styleClass="width-50"  value="Female"/>				
+				<h:outputText id="femaleBtw5And18"
+						value="#{templateOneDetailAction.templateOneData.female5T18Count}"/>
+						
+					
+
+			</h:panelGrid>
+			
+			
+			<h3 style="color:#006ECC">
+				<h:outputText  value="Population Over 18 Years Old" />
+			</h3>
+			
+			<h:panelGrid columns="2" columnClasses="width-8, width-30">
+			
+			<p:outputLabel styleClass="width-50"  value="Male"/>				
+				
+					<h:outputText id="maleOver18" 	
+						value="#{templateOneDetailAction.templateOneData.maleOver18Count}"/>
+						
+				
+				<p:outputLabel styleClass="width-50"  value="Female"/>				
+				
+					<h:outputText id="femaleOver18" 
+						value="#{templateOneDetailAction.templateOneData.femaleOver18Count}"/>
+						
+			</h:panelGrid>
+			
+			<h3 style="color:#006ECC">
+				<h:outputText  value="Total Count Of Male And Female" />
+			</h3>
+			
+			<h:panelGrid columns="2" columnClasses="width-8, width-30">
+			
+			<p:outputLabel styleClass="width-50"  value="Male"/>				
+				
+					<h:outputText id="totalMaleCount" 	
+						value="#{templateOneDetailAction.templateOneData.totalMaleCount}"/>
+						
+				
+				<p:outputLabel styleClass="width-50"  value="Female"/>				
+				
+					<h:outputText id="totalFemaleCount" 
+						value="#{templateOneDetailAction.templateOneData.totalFemaleCount}"/>
+						
+			</h:panelGrid>
+			
+			
+			</p:panel>
+			
+					<p:commandButton id="back"
+						value="Back"
+						action="#{templateOneDetailAction.back}" 
+						styleClass="btn">
+					</p:commandButton>		
+			<br></br>
+		</h:form>
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,67 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:c="http://java.sun.com/jstl/core"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions"
+	template="/common/standardLayout.xhtml">
+	<ui:define name="content">
+		<h:form id="settingDetailForm"
+			enctype="multipart/form-data">
+			<h1 style="color:#006ECC; padding-left:2px;">
+				<h:outputText value="#{settingDetailAction.title}" />
+			</h1>
+			<p:messages globalOnly="true" showDetail="false" showSummary="true"
+				autoUpdate="true" />
+			<p:separator></p:separator>
+			<p:panelGrid id="basicInformationGrid" columns="2"
+				columnClasses="width-30, width-70" layout="grid">
+				
+				
+					<p:outputLabel
+					value="#{label['impact_code']}" />
+					<h:outputText id="impactCode"
+					value="#{settingDetailAction.settingData.impactcode}" />
+					
+					<p:outputLabel
+					value="Outcome Code" />
+					<h:outputText id="outcomecode"
+					value="#{settingDetailAction.settingData.outcomecode}" />
+					
+						<p:outputLabel
+					value="Output Code" />
+					<h:outputText id="outputcode"
+					value="#{settingDetailAction.settingData.outputcode}" />
+					
+						<p:outputLabel
+					value="Template" />
+					<h:outputText id="template"
+					value="#{settingDetailAction.settingData.template}" />
+
+				<p:outputLabel
+					value="#{label['setting_code']}" />
+				<h:outputText id="settingCode"
+					value="#{settingDetailAction.settingData.t1}" />
+
+				<p:outputLabel
+					value="#{label['setting_desc']}" />
+				<h:outputText id="desc"
+					value="#{settingDetailAction.settingData.t2}" />
+				
+				<p:outputLabel
+					value="#{label['setting_date']}" />
+				<h:outputText id="date"
+					value="#{settingDetailAction.settingData.settingDate}" />
+								
+					<p:commandButton id="backBtn"
+						value="Back"
+						styleClass="btn"
+						immediate="true"
+						action="activitySearch">
+					</p:commandButton>
+					<c:set target="#{flash}" property="userId" value="#{settingDetailAction.settingid}" />
+			</p:panelGrid>
+		</h:form>
+	</ui:define>
+</ui:composition>

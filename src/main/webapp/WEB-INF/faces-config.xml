@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<faces-config xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-facesconfig_2_2.xsd"
+	version="2.2">
+	<application>
+
+		<action-listener>org.primefaces.application.DialogActionListener</action-listener>
+		<navigation-handler>org.primefaces.application.DialogNavigationHandler</navigation-handler>
+		<view-handler>org.primefaces.application.DialogViewHandler</view-handler>
+		<message-bundle>MESSAGES</message-bundle>
+		<resource-bundle>
+			<base-name>MESSAGES</base-name>
+			<var>label</var>
+		</resource-bundle>
+	</application>
+	<converter>
+		<converter-for-class>java.lang.Enum</converter-for-class>
+		<converter-class>javax.faces.convert.EnumConverter</converter-class>
+	</converter>
+	<factory>
+		<exception-handler-factory>org.omnifaces.exceptionhandler.FullAjaxExceptionHandlerFactory</exception-handler-factory>
+	</factory>
+	<navigation-rule>
+		<from-view-id>/*</from-view-id>
+	
+		
+		<navigation-case>
+			<from-outcome>home</from-outcome>
+			<to-view-id>/view/home.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>login</from-outcome>
+			<to-view-id>/view/login.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		
+		<navigation-case>
+			<from-outcome>userRegister</from-outcome>
+			<to-view-id>/view/user/userRegistration.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		
+		<navigation-case>
+			<from-outcome>userSearch</from-outcome>
+			<to-view-id>/view/user/userSearch.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+
+		<navigation-case>
+				<from-outcome>UserRegistrationSuccess</from-outcome>
+				<to-view-id>/view/user/userRegistrationSuccess.xhtml</to-view-id>
+				<redirect />
+			</navigation-case>
+			
+			
+			
+				<navigation-case>
+				<from-outcome>userRegistrationUpdateSuccess</from-outcome>
+				<to-view-id>/view/user/userRegistrationUpdateSuccess.xhtml</to-view-id>
+				<redirect />
+			</navigation-case>
+		
+			<navigation-case>
+				<from-outcome>passwordChangeComplete</from-outcome>
+				<to-view-id>/view/user/passwordChangeComplete.xhtml</to-view-id>
+				<redirect />
+			</navigation-case>
+			
+			<navigation-case>
+				<from-outcome>UserUpdate</from-outcome>
+				<to-view-id>/view/user/userRegistrationUpdate.xhtml</to-view-id>
+				<redirect />
+			</navigation-case>
+			
+			<navigation-case>
+				<from-outcome>PasswordChange</from-outcome>
+				<to-view-id>/view/user/passwordChange.xhtml</to-view-id>
+				<redirect />
+			</navigation-case>
+			
+			<navigation-case>
+				<from-outcome>userDetail</from-outcome>
+				<to-view-id>/view/user/userDetailView.xhtml</to-view-id>
+				<redirect />
+			</navigation-case>
+			
+				<navigation-case>
+				<from-outcome>UserDelete</from-outcome>
+				<to-view-id>/view/user/userDelete.xhtml</to-view-id>
+				<redirect />
+			</navigation-case>
+			
+			<navigation-case>
+				<from-outcome>impact</from-outcome>
+				<to-view-id>/view/setting/goalSetting.xhtml</to-view-id>
+				<redirect />
+			</navigation-case>
+		
+		<navigation-case>
+				<from-outcome>goalRegistrationSuccess</from-outcome>
+				<to-view-id>/view/setting/goalSettingRegisterSuccess.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+		
+		<navigation-case>
+				<from-outcome>goalSearch</from-outcome>
+				<to-view-id>/view/setting/setting_goal_Search.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+		
+		<navigation-case>
+				<from-outcome>settingDetail</from-outcome>
+				<to-view-id>/view/setting/settingDetailView.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+		
+			<navigation-case>
+				<from-outcome>settingOutcomeDetail</from-outcome>
+				<to-view-id>/view/outcome/settingOutcomeDetailView.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+		
+			<navigation-case>
+				<from-outcome>settingDelete</from-outcome>
+				<to-view-id>/view/setting/settingDelete.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+		
+			<navigation-case>
+				<from-outcome>settingOutcomeDelete</from-outcome>
+				<to-view-id>/view/outcome/settingOutcomeDelete.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+		
+			<navigation-case>
+				<from-outcome>settingUpdateSuccess</from-outcome>
+				<to-view-id>/view/setting/settingRegistrationUpdateSuccess.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+	
+		<navigation-case>
+				<from-outcome>settingGoalUpdate</from-outcome>
+				<to-view-id>/view/setting/setting_goal_RegistrationUpdate.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+		
+		<navigation-case>
+				<from-outcome>settingOutcomeRegister</from-outcome>
+				<to-view-id>/view/outcome/outcomeSetting.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+		
+		
+		<navigation-case>
+				<from-outcome>settingOutcomeSearch</from-outcome>
+				<to-view-id>/view/outcome/setting_outcome_Search.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+		
+		<navigation-case>
+				<from-outcome>settingOutcomeUpdate</from-outcome>
+				<to-view-id>/view/outcome/setting_outcome_RegistrationUpdate.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+		
+		<navigation-case>
+				<from-outcome>outputsSetting</from-outcome>
+				<to-view-id>/view/output/outputSetting.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+		<navigation-case>
+				<from-outcome>settingOutputUpdate</from-outcome>
+				<to-view-id>/view/output/setting_output_RegistrationUpdate.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+		<navigation-case>
+				<from-outcome>settingOutputDelete</from-outcome>
+				<to-view-id>/view/output/settingOutputDelete.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+		<navigation-case>
+				<from-outcome>outputSearch</from-outcome>
+				<to-view-id>/view/output/setting_output_Search.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+	
+		<navigation-case>
+				<from-outcome>settingOutputDetail</from-outcome>
+				<to-view-id>/view/output/settingOutputDetailView.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+		
+		<navigation-case>
+				<from-outcome>settingActivityDetail</from-outcome>
+				<to-view-id>/view/activity/settingActivityDetailView.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+		<navigation-case>
+				<from-outcome>settingActivity</from-outcome>
+				<to-view-id>/view/activity/activitySetting.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+		<navigation-case>
+				<from-outcome>settingActivityDelete</from-outcome>
+				<to-view-id>/view/activity/settingActivityDelete.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+		<navigation-case>
+				<from-outcome>activitySearch</from-outcome>
+				<to-view-id>/view/activity/setting_activity_Search.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+		<navigation-case>
+				<from-outcome>activityUpdate</from-outcome>
+				<to-view-id>/view/activity/setting_activity_RegistrationUpdate.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+		<navigation-case>
+				<from-outcome>activityRegistrationSuccess</from-outcome>
+				<to-view-id>/view/activity/activityRegisterSuccess.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+		<navigation-case>
+				<from-outcome>activityUpdateSuccess</from-outcome>
+				<to-view-id>/view/activity/activityRegistrationUpdateSuccess.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+		
+		<navigation-case>
+				<from-outcome>template_one_registration</from-outcome>
+				<to-view-id>/view/template1/template_one_registration.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+		
+		<navigation-case>
+				<from-outcome>template_one_search</from-outcome>
+				<to-view-id>/view/template1/Template_One_Data_Search.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+		
+		<navigation-case>
+				<from-outcome>template_one_update</from-outcome>
+				<to-view-id>/view/template1/template_one_update.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+		
+		<navigation-case>
+				<from-outcome>template_one_detail</from-outcome>
+				<to-view-id>/view/template1/template_one_detail.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+		
+		<navigation-case>
+				<from-outcome>template_one_delete</from-outcome>
+				<to-view-id>/view/template1/template_one_delete.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+		
+		<navigation-case>
+				<from-outcome>template_three_registration</from-outcome>
+				<to-view-id>/view/template3/template_three_registration.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+		
+		<navigation-case>
+				<from-outcome>template_three_search</from-outcome>
+				<to-view-id>/view/template3/template_three_data_search.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+		
+		<navigation-case>
+				<from-outcome>template_three_detail</from-outcome>
+				<to-view-id>/view/template3/template_three_detail.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+		
+		<navigation-case>
+				<from-outcome>template_three_delete</from-outcome>
+				<to-view-id>/view/template3/template_three_delete.xhtml</to-view-id>
+				<redirect />
+		</navigation-case>
+		
+		<navigation-case>		
+			<from-outcome>template_three_update</from-outcome>
+			<to-view-id>/view/template3/template_three_update.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		
+		<navigation-case>		
+			<from-outcome>template_five_update</from-outcome>
+			<to-view-id>/view/template5/template_five_update.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		
+		<navigation-case>		
+			<from-outcome>template_five_search</from-outcome>
+			<to-view-id>/view/template5/template_five_data_search.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		
+		<navigation-case>		
+			<from-outcome>template_five_registration</from-outcome>
+			<to-view-id>/view/template5/template_five_registration.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		
+		<navigation-case>		
+			<from-outcome>template_five_delete</from-outcome>
+			<to-view-id>/view/template5/template_five_delete.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		
+		<navigation-case>		
+			<from-outcome>template_five_detail</from-outcome>
+			<to-view-id>/view/template5/template_five_detail.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		
+		<navigation-case>		
+			<from-outcome>template_six_detail</from-outcome>
+			<to-view-id>/view/template6/template_six_detail.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		
+		<navigation-case>		
+			<from-outcome>template_six_delete</from-outcome>
+			<to-view-id>/view/template6/template_six_delete.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		
+		<navigation-case>		
+			<from-outcome>template_six_search</from-outcome>
+			<to-view-id>/view/template6/template_six_data_search.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		
+		<navigation-case>		
+			<from-outcome>template_six_registration</from-outcome>
+			<to-view-id>/view/template6/template_six_registration.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		
+		<navigation-case>		
+			<from-outcome>template_six_update</from-outcome>
+			<to-view-id>/view/template6/template_six_update.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		
+		<navigation-case>		
+			<from-outcome>template_two_update</from-outcome>
+			<to-view-id>/view/template2/template_two_update.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		
+		<navigation-case>		
+			<from-outcome>template_two_registration</from-outcome>
+			<to-view-id>/view/template2/template_two_registration.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		
+		<navigation-case>		
+			<from-outcome>template_two_detail</from-outcome>
+			<to-view-id>/view/template2/template_two_detail.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		
+		<navigation-case>		
+			<from-outcome>template_two_search</from-outcome>
+			<to-view-id>/view/template2/template_two_data_search.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		
+		<navigation-case>		
+			<from-outcome>template_two_delete</from-outcome>
+			<to-view-id>/view/template2/template_two_delete.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		
+		<navigation-case>		
+			<from-outcome>template_four_delete</from-outcome>
+			<to-view-id>/view/template4/template_four_delete.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		
+		<navigation-case>		
+			<from-outcome>template_four_detail</from-outcome>
+			<to-view-id>/view/template4/template_four_detail.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		
+		<navigation-case>		
+			<from-outcome>template_four_search</from-outcome>
+			<to-view-id>/view/template4/template_four_data_search.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		
+		<navigation-case>		
+			<from-outcome>template_four_registration</from-outcome>
+			<to-view-id>/view/template4/template_four_registration.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		
+		<navigation-case>		
+			<from-outcome>template_four_update</from-outcome>
+			<to-view-id>/view/template4/template_four_update.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+	
+	</navigation-rule>
+</faces-config>
