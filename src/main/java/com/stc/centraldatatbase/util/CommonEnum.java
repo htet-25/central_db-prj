@@ -47,6 +47,23 @@ public class CommonEnum {
 		}  
 	}
 	
+	public enum Template_Popup_Page{  
+		Template1(1,"template_one_popup"),Template2(2,"template_two_popup"),Template3(3,"template_three_popup"),
+		Template4(4,"template_four_popup"),Template5(5,"template_five_popup"),Template6(6,"template_six_popup"); 
+
+		private final int value;  
+		private final String description;        
+		public int value(){  return this.value;}  
+		public String description(){ return this.description; }
+
+		Template_Popup_Page(int aStatus, String desc){  
+			this.value = aStatus;  
+			this.description = desc;  
+		}  
+	}
+	
+	
+	
 	public enum Template_Page{  
 		Template1(1,"template_one_registration"),Template2(2,"template_two_registration"),Template3(3,"template_three_registration"),
 		Template4(4,"template_four_registration"),Template5(5,"template_five_registration"),Template6(6,"template_six_registration"); 

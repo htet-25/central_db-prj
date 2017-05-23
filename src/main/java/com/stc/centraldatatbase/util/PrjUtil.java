@@ -4,6 +4,8 @@ package com.stc.centraldatatbase.util;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 
 
 public class PrjUtil {
@@ -30,7 +32,18 @@ public class PrjUtil {
 		return l_result;
 	}
 
-	
+	public static Map<String, Object> getDialogOption()
+	{
+		Map<String, Object> dialogOptions;
+		dialogOptions = new HashMap<String, Object>();
+		dialogOptions.put("modal", true);
+		dialogOptions.put("draggable", false);
+		dialogOptions.put("resizable", true);
+		dialogOptions.put("contentHeight", 900);
+		dialogOptions.put("contentWidth", 800);
+		//dialogOptions.put("header", "Header");
+	return dialogOptions;
+	}
 
 	public static String formatHHMMSS(String p){
 		String ret = "";

@@ -2,20 +2,23 @@ package com.stc.centraldatabase.dao.activity;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.Date;
 
 import com.stc.centraldatabase.model.activity.ActivityData;
 import com.stc.centraldatatbase.util.DataBaseConnection;
 import com.stc.centraldatatbase.util.PrjUtil;
+import com.stc.centraldatatbase.util.Result;
 
 public class ActivityDao {
 	
-	public boolean insertActionData(ActivityData setting)
+	public Result insertActionData(ActivityData setting)
 	{
 		Connection con = null;
 		PreparedStatement ps = null;
-		
+		Result res = new Result();
 
 		 	try 
 		 	{
@@ -33,7 +36,7 @@ public class ActivityDao {
 				     
 				     
 				     int i = 1;
-				     ps = con.prepareStatement(query);
+				     ps = con.prepareStatement(query,Statement.RETURN_GENERATED_KEYS);
 				     ps.setString(i++, PrjUtil.stringToDate(setting.getSetting_date()));
 				     ps.setString(i++, setting.getCreatedUserName());
 				     ps.setString(i++, PrjUtil.stringToDate(new Date()));
@@ -55,20 +58,27 @@ public class ActivityDao {
 				     ps.setLong(i++, setting.getTemplateKey());
 				     ps.setString(i++, setting.getInterventionProgram());
 				     ps.execute();
-				     con.close();
-				     return true; 
+				    
+				     res.setRes(true);
+				     ResultSet rs = ps.getGeneratedKeys();
+						if(rs.next())
+							res.setResparentid(rs.getInt(1));
+						
+						 con.close();
+				     return res; 
 					   				  
 				}else
 				{
-				
-					return false;
+					res.setRes(false);
+					return res;
 				}
 				 
 			} catch (SQLException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 	
-			return false;
+			res.setRes(false);
+			return res;
 			
 		}
 				

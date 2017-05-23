@@ -33,7 +33,7 @@
 				<p:outputLabel value="Outcome Code" styleClass="required"
 									/>
 								<h:panelGroup>
-									<p:selectOneMenu id="outcome" label="Output Code" required="true"
+									<p:selectOneMenu id="outcome" label="Output Code" required="true" style="width:180px;"
 										value="#{settingActivityUpdateAction.setting.outcomeKey}">
 										<f:selectItem itemLabel="Select Impact" itemValue="" />
 										<f:selectItems value="#{settingActivityUpdateAction.settingOutcomeList}"
@@ -47,7 +47,7 @@
 								<p:outputLabel value="Output Code" styleClass="required"
 									/>
 				<h:panelGroup>
-									<p:selectOneMenu id="output" label="Output Code" required="true"
+									<p:selectOneMenu id="output" label="Output Code" required="true" style="width:180px;"
 										value="#{settingActivityUpdateAction.setting.outputKey}" >
 										<f:selectItem itemLabel="Select Output" itemValue="" />
 										<f:selectItems value="#{settingActivityUpdateAction.settingOutputList}"
@@ -60,7 +60,7 @@
 					<p:outputLabel value="Activity Template"
 									 styleClass="required" />
 								<h:panelGroup>
-									<p:selectOneMenu id="template" label="Template" required="true"
+									<p:selectOneMenu id="template" label="Template" required="true" style="width:180px;"
 										value="#{settingActivityUpdateAction.setting.templateKey}" >
 										<f:selectItem itemLabel="Select Template" itemValue="" />
 										<f:selectItems value="#{settingActivityUpdateAction.templateList}"

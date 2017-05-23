@@ -1,4 +1,4 @@
-html, body {font-family: 'Roboto', sans-serif; font-size: 13px;  margin: 0px; padding: 0px; height: 100%;}
+html, body {font-family: 'Roboto', sans-serif; font-size: 13px;  margin: 0px; padding: 0px; }
 body{
 	min-height : 500px;
 }
@@ -52,6 +52,33 @@ border: 1px solid #acdd4a ;
 
 /* HEADER */
 
+.userid {
+	margin: 5px 0px 0px 15px;
+	font-size: 30px !important;
+	cursor: pointer;
+	text-decoration: none;
+	color: white;
+	float: left;
+	font-weight: bold;
+	width:150px;
+}
+
+.headertitle
+{
+	padding-left: 300px;
+	font-size: 30px !important;
+	color: white;
+}
+
+.sts-logo {
+	margin: 0px 0px 0px 20px;
+	font-size: 40px !important;
+	cursor: pointer;
+	text-decoration: none;
+	color: #006ECC;
+	float: left;
+	font-weight: bold;
+}
 
 
 #page-header { position: relative; height: 80px; position: fixed; z-index: 2; width: 100%; top: 0px; border-bottom: 1px solid #a4fba6;
@@ -126,6 +153,10 @@ border: 1px solid #acdd4a ;
 
 }
 
+.logout
+{
+	float:right;
+}
 
 .logouticon
  {
@@ -147,6 +178,10 @@ border: 1px solid #acdd4a ;
 }
 
 
+.selectBox
+{
+	width:180px;
+}
 
 
 .ui-selectonemenu-trigger.ui-state-default{
@@ -158,7 +193,7 @@ border: 1px solid #acdd4a ;
 
 .ui-widget:focus
 {
-border: 1px solid #30cb00;
+	border: 1px solid #30cb00;
 }
 
 
@@ -344,10 +379,10 @@ color:#0f9200;
 
 
 /* LEFT_MENU */
-#left_menu { border-right: 1px solid #a4fba6; width: 250px; position: fixed; height: 100%; top: 0;}
+#left_menu { border-right: 1px solid #a4fba6; position:fixed; width: 250px;  height: 100%; top: 0; overflow: auto;}
 
 /***** LEFT PANEL STYLES *****/
-.leftpanel { width: 250px; position: fixed; top: 0; left: 0; margin-top: 78px; z-index: 3;}
+.leftpanel { width: 250px;  top: 0; left: 0; margin-top: 78px; z-index: 3;}
 .leftpanel li>.parent { background-color: #EAF4FD;}
 .leftpanel li>.parent:hover { background-color: #EAF4FD !important;}
 .leftpanel li>.child { padding-left: 40px!important;}

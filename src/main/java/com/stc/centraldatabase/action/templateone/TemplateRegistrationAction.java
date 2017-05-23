@@ -35,6 +35,7 @@ public class TemplateRegistrationAction implements Serializable{
 	String title;
 	String parentid;
 	DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
+	boolean isPopup = false;
 
 	
 
@@ -70,9 +71,20 @@ public class TemplateRegistrationAction implements Serializable{
 	@PostConstruct
 	public void init()  
 	{
-		this.templateOneData = new TemplateOneData();	
-		this.parentid = (String) FacesContext.getCurrentInstance().getExternalContext().getFlash().get("templateParentid");
-		this.title = (String) FacesContext.getCurrentInstance().getExternalContext().getFlash().get("templateTitle");
+		this.templateOneData = new TemplateOneData();
+		
+		if(FacesContext.getCurrentInstance().getExternalContext().getFlash().get("templateParentid") != null)
+		{
+			this.parentid = (String) FacesContext.getCurrentInstance().getExternalContext().getFlash().get("templateParentid");
+			this.title = (String) FacesContext.getCurrentInstance().getExternalContext().getFlash().get("templateTitle");
+		}else
+		{
+			HttpSession session = SessionUtil.getSession();
+			this.title = session.getAttribute("templateTitle").toString();
+			this.parentid = session.getAttribute("templateParentid").toString();
+			isPopup = true;
+		}
+	
 		this.templateService = new TemplateOneDataServiceImpl();
 		
 	}
@@ -105,11 +117,21 @@ public class TemplateRegistrationAction implements Serializable{
 		templateOneData.setParentid(Integer.parseInt(parentid));
 		if(templateService.insertTemplateOneData(templateOneData))
 		{	
-			FacesContext.getCurrentInstance().getExternalContext().getFlash().put("templateParentid",  String.valueOf(templateOneData.getParentid()));		
-			FacesContext.getCurrentInstance().getExternalContext().getFlash().put("templateTitle",  templateOneData.getCode());
-			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "INFO!", "Template One Register Successfully!"));
-			FacesContext.getCurrentInstance().getExternalContext().getFlash().setKeepMessages(true);
-			return "template_one_registration";
+			
+			if(isPopup)
+			{
+				FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "INFO!", "Template One Register Successfully!"));
+				FacesContext.getCurrentInstance().getExternalContext().getFlash().setKeepMessages(true);
+				return"template_one_popup";
+			}				
+			else
+			{
+				FacesContext.getCurrentInstance().getExternalContext().getFlash().put("templateParentid",  String.valueOf(templateOneData.getParentid()));		
+				FacesContext.getCurrentInstance().getExternalContext().getFlash().put("templateTitle",  templateOneData.getCode());
+				FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "INFO!", "Template One Register Successfully!"));
+				FacesContext.getCurrentInstance().getExternalContext().getFlash().setKeepMessages(true);
+				return "template_one_registration";
+			}				
 		}			
 		else
 		{

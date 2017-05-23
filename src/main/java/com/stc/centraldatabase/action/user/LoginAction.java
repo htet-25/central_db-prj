@@ -10,7 +10,10 @@ import javax.faces.context.FacesContext;
 import javax.servlet.http.HttpSession;
 
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.core.context.SecurityContextHolder;
 
 import com.stc.centraldatabase.dao.user.LoginDao;
 import com.stc.centraldatabase.model.user.UserInfo;
@@ -23,17 +26,12 @@ import com.stc.centraldatatbase.util.SessionUtil;
 @SessionScoped
 public class LoginAction implements Serializable{
 	
-	@ManagedProperty(value = "#{userService}")
+
 	UserService userService;
 	
 	
 
-	public UserService getUserService() {
-		return userService;
-	}
-	public void setUserService(UserService userService) {
-		this.userService = userService;
-	}
+	
 	public UserInfo getUser() {
 		return user;
 	}
@@ -44,14 +42,7 @@ public class LoginAction implements Serializable{
 	 * 
 	 */
 	
-	@ManagedProperty(value = "#{authenticationManager}")
-	 AuthenticationManager authenticationManager;
-	public AuthenticationManager getAuthenticationManager() {
-		return authenticationManager;
-	}
-	public void setAuthenticationManager(AuthenticationManager authenticationManager) {
-		this.authenticationManager = authenticationManager;
-	}
+	
 	private static final long serialVersionUID = -4930794008257080949L;
 	
 	String userid;
@@ -61,6 +52,17 @@ public class LoginAction implements Serializable{
 	@ManagedProperty(value = "#{userInfo}")
 	UserInfo user;
 	
+
+	@ManagedProperty(value = "#{authenManager}")
+	AuthenticationManager authenManager;
+	
+	
+	public AuthenticationManager getAuthenManager() {
+		return authenManager;
+	}
+	public void setAuthenManager(AuthenticationManager authenManager) {
+		this.authenManager = authenManager;
+	}
 	public String getUserid() {
 		return userid;
 	}
@@ -85,10 +87,10 @@ public class LoginAction implements Serializable{
 		try 
 		{
 		
-	/*		Authentication request = new UsernamePasswordAuthenticationToken(userid, pwd);
+			Authentication request = new UsernamePasswordAuthenticationToken(userid, pwd);
 			
-			Authentication result = authenticationManager.authenticate(request);
-			SecurityContextHolder.getContext().setAuthentication(result);*/
+			Authentication result = authenManager.authenticate(request);
+			SecurityContextHolder.getContext().setAuthentication(result);
 			 this.user = LoginDao.validate(userid, pwd);
 			 
 			 userService = new UserServiceImpl();
@@ -115,5 +117,14 @@ public class LoginAction implements Serializable{
 			return null;
 		}
 	}
+	
+	public String logout() {
+		
+		FacesContext.getCurrentInstance().getExternalContext().getSessionMap().clear();
+		SecurityContextHolder.clearContext();
+		
+		return "login";
+	}
+
 
 }

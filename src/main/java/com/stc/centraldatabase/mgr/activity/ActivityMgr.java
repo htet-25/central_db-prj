@@ -5,10 +5,11 @@ import com.stc.centraldatabase.dao.activity.ActivitySearchDao;
 import com.stc.centraldatabase.model.activity.ActivityData;
 import com.stc.centraldatabase.model.activity.ActivitySearchData;
 import com.stc.centraldatabase.model.activity.ActivitySearchPaginateData;
+import com.stc.centraldatatbase.util.Result;
 
 public class ActivityMgr {
 	
-	public static boolean inserData(ActivityData activity)
+	public static Result inserData(ActivityData activity)
 	{
 		ActivityDao activityDao = new ActivityDao();
 		return activityDao.insertActionData(activity);

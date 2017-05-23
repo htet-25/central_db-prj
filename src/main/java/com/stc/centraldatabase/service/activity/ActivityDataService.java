@@ -3,10 +3,11 @@ package com.stc.centraldatabase.service.activity;
 import com.stc.centraldatabase.model.activity.ActivityData;
 import com.stc.centraldatabase.model.activity.ActivitySearchData;
 import com.stc.centraldatabase.model.activity.ActivitySearchPaginateData;
+import com.stc.centraldatatbase.util.Result;
 
 public interface ActivityDataService {
 
-	boolean insertActivityData(ActivityData activity);
+	Result insertActivityData(ActivityData activity);
 	
 	boolean updateData(ActivityData activity);
 	

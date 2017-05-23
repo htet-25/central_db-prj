@@ -39,7 +39,7 @@ public class TemplateFiveRegistrationAction implements Serializable{
 	String title;
 	String parentid;
 	DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
-
+	boolean isPopup = false;
 	
 
 	public String getTitle() {
@@ -64,27 +64,28 @@ public class TemplateFiveRegistrationAction implements Serializable{
 		this.templateFiveData = templateFiveData;
 	}
 
-
-
-
-
-
-
 	@ManagedProperty(value = "#{templatefive}")
 	TemplateFiveData templateFiveData;
 	
 	
-
-
-	
-
-
 	@PostConstruct
 	public void init()  
 	{
 		this.templateFiveData = new TemplateFiveData();	
-		this.parentid = (String) FacesContext.getCurrentInstance().getExternalContext().getFlash().get("templateParentid");
-		this.title = (String) FacesContext.getCurrentInstance().getExternalContext().getFlash().get("templateTitle");
+		
+		if(FacesContext.getCurrentInstance().getExternalContext().getFlash().get("templateParentid") != null)
+		{
+			this.parentid = (String) FacesContext.getCurrentInstance().getExternalContext().getFlash().get("templateParentid");
+			this.title = (String) FacesContext.getCurrentInstance().getExternalContext().getFlash().get("templateTitle");
+		}
+		else
+		{
+			HttpSession session = SessionUtil.getSession();
+			this.title = session.getAttribute("templateTitle").toString();
+			this.parentid = session.getAttribute("templateParentid").toString();
+			isPopup = true;
+		}
+		
 		this.templateService = new TemplateFiveDataServiceImpl();
 		
 	}
@@ -117,11 +118,22 @@ public class TemplateFiveRegistrationAction implements Serializable{
 		templateFiveData.setParentid(Integer.parseInt(parentid));
 		if(templateService.insertTemplateFiveData(templateFiveData))
 		{	
-			FacesContext.getCurrentInstance().getExternalContext().getFlash().put("templateParentid",  String.valueOf(templateFiveData.getParentid()));		
-			FacesContext.getCurrentInstance().getExternalContext().getFlash().put("templateTitle",  templateFiveData.getCode());
-			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "INFO!", "Template Five Data  Register Successfully!"));
-			FacesContext.getCurrentInstance().getExternalContext().getFlash().setKeepMessages(true);
-			return "template_five_registration";
+			
+			if(isPopup)
+			{
+				FacesContext.getCurrentInstance().getExternalContext().getFlash().put("templateParentid",  String.valueOf(templateFiveData.getParentid()));		
+				FacesContext.getCurrentInstance().getExternalContext().getFlash().put("templateTitle",  templateFiveData.getCode());
+				return "template_five_popup";
+			}				
+			else
+			{
+				FacesContext.getCurrentInstance().getExternalContext().getFlash().put("templateParentid",  String.valueOf(templateFiveData.getParentid()));		
+				FacesContext.getCurrentInstance().getExternalContext().getFlash().put("templateTitle",  templateFiveData.getCode());
+				FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "INFO!", "Template Five Data  Register Successfully!"));
+				FacesContext.getCurrentInstance().getExternalContext().getFlash().setKeepMessages(true);
+				return "template_five_registration";
+			}
+				
 		}			
 		else
 		{

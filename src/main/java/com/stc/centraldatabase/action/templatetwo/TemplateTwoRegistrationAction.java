@@ -39,7 +39,7 @@ public class TemplateTwoRegistrationAction implements Serializable{
 	String title;
 	String parentid;
 	DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
-
+	boolean isPopup = false;
 	
 
 	public String getTitle() {
@@ -83,8 +83,18 @@ public class TemplateTwoRegistrationAction implements Serializable{
 	public void init()  
 	{
 		this.templateTwoData = new TemplateTwoData();	
-		this.parentid = (String) FacesContext.getCurrentInstance().getExternalContext().getFlash().get("templateParentid");
-		this.title = (String) FacesContext.getCurrentInstance().getExternalContext().getFlash().get("templateTitle");
+		if(FacesContext.getCurrentInstance().getExternalContext().getFlash().get("templateParentid") != null)
+		{
+			this.parentid = (String) FacesContext.getCurrentInstance().getExternalContext().getFlash().get("templateParentid");
+			this.title = (String) FacesContext.getCurrentInstance().getExternalContext().getFlash().get("templateTitle");
+		}else
+		{
+			HttpSession session = SessionUtil.getSession();
+			this.title = session.getAttribute("templateTitle").toString();
+			this.parentid = session.getAttribute("templateParentid").toString();
+			isPopup = true;
+		}
+		
 		this.templateService = new TemplateTwoDataServiceImpl();
 		
 	}
@@ -117,11 +127,22 @@ public class TemplateTwoRegistrationAction implements Serializable{
 		templateTwoData.setParentid(Integer.parseInt(parentid));
 		if(templateService.insertTemplateTwoData(templateTwoData))
 		{	
-			FacesContext.getCurrentInstance().getExternalContext().getFlash().put("templateParentid",  String.valueOf(templateTwoData.getParentid()));		
-			FacesContext.getCurrentInstance().getExternalContext().getFlash().put("templateTitle",  templateTwoData.getCode());
-			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "INFO!", "Template Two Data  Register Successfully!"));
-			FacesContext.getCurrentInstance().getExternalContext().getFlash().setKeepMessages(true);
-			return "template_two_registration";
+			
+			if(isPopup)
+			{
+				FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "INFO!", "Template Two Data  Register Successfully!"));
+				FacesContext.getCurrentInstance().getExternalContext().getFlash().setKeepMessages(true);
+				return "template_two_popup";
+			}			
+			else
+			{
+				FacesContext.getCurrentInstance().getExternalContext().getFlash().put("templateParentid",  String.valueOf(templateTwoData.getParentid()));		
+				FacesContext.getCurrentInstance().getExternalContext().getFlash().put("templateTitle",  templateTwoData.getCode());
+				FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "INFO!", "Template Two Data  Register Successfully!"));
+				FacesContext.getCurrentInstance().getExternalContext().getFlash().setKeepMessages(true);
+				return "template_two_registration";
+			}
+				
 		}			
 		else
 		{

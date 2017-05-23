@@ -8,21 +8,23 @@
 		<div id="page-header">
 		
 			<div id="header-logo" class="logo-bg">
-				<p:commandLink action="dashboard"
-					actionListener="#{dashboardActionBean.clearMessages()}"
-					ajax="false" immediate="true">
-                    Save The Children
-                </p:commandLink>
+			<p:outputLabel value="#{loginAction.user.userId}" class="userid" />
 			</div>
-			<div id="logout-logo" class="logo-bg">
-				<p:commandLink
-					actionListener="#{dashboardActionBean.changeLanguage('en')}" 
-					ajax="false" immediate="true"  >
-                    Log Out
-                </p:commandLink>
-				<img class="logouticon" width="35px" height="30px"  src="#{request.contextPath}/images/sign_out.png" />
+			<p:idleMonitor timeout="1000000">
+        			<p:ajax event="idle" listener="#{idleMonitoringView.onIdle}" />  
+    			</p:idleMonitor>
+			<div>
+				<div >
+				
+				<h:outputText styleClass="headertitle" value="Save The Children(Education)"></h:outputText>
+				
+				<h:commandLink action="#{loginAction.logout}">
+				<img class="logouticon" width="55px" height="40px" src="#{request.contextPath}/images/sign_out.png" />
+				</h:commandLink>
+				</div>
+				
+			</div>
 			
-			</div>
 		</div>
 	</h:form>
 </ui:composition>

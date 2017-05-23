@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stc.centraldatabase.user.mapper.LoginUserMapper">
+
+	<select id="selectUser" resultMap="userResult">
+		SELECT
+		UI.ID, UI.ROLE,UR.ROLE_NAME, UI.USER_ID , UI.USER_NAME 
+		FROM
+		USERS_INFO UI INNER JOIN USER_ROLE UR
+		ON UI.ROLE_ID = UR.ROLE_ID
+		WHERE
+		UI.USER_ID = #{userId}
+		
+	</select>
+
+	<resultMap id="userResult" type="com.stc.centraldatabase.model.user.UserInfo">
+		<result property="id" column="ID" />
+		<result property="role" column="ROLE" />
+		<result property="rolelbl" column="ROLE_NAME" />
+		<result property="userId" column="USER_ID" />
+	
+	</resultMap>
+
+</mapper>

@@ -20,7 +20,7 @@
 					<p:outputLabel value="Impact Code" styleClass="required"
 									 />
 								<h:panelGroup>
-									<p:selectOneMenu id="impact" label="#{impact_code}" required="true"
+									<p:selectOneMenu id="impact" label="#{impact_code}" required="true" style="width:180px;"
 										value="#{settingOutputUpdateAction.setting.n1}">
 										<f:selectItem itemLabel="Select Impact" itemValue="" />
 										<f:selectItems value="#{settingOutputUpdateAction.settingImpactList}"
@@ -33,7 +33,7 @@
 				<p:outputLabel value="Outcome Code" styleClass="required"
 									/>
 								<h:panelGroup>
-									<p:selectOneMenu id="outcome" label="Output Code" required="true"
+									<p:selectOneMenu id="outcome" label="Output Code" required="true" style="width:180px;"
 										value="#{settingOutputUpdateAction.setting.n2}">
 										<f:selectItem itemLabel="Select Impact" itemValue="" />
 										<f:selectItems value="#{settingOutputUpdateAction.settingOutcomeList}"

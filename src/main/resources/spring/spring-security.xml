@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans:beans 
+	xmlns:sec="http://www.springframework.org/schema/security"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:beans="http://www.springframework.org/schema/beans"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+    http://www.springframework.org/schema/security http://www.springframework.org/schema/security/spring-security.xsd">
+
+	<sec:http auto-config="true" use-expressions="true">
+
+		<sec:headers>
+			<sec:frame-options disabled="true"></sec:frame-options>
+		</sec:headers>
+		 <sec:intercept-url pattern="/view/**" access="@activePageCheckBean.check(authentication,request)" />
+		
+		<sec:intercept-url pattern="/**" access="permitAll" />
+		<sec:form-login login-page="/login.xhtml" default-target-url="/view/main.xhtml"
+			authentication-failure-url="/login.xhtml?error" always-use-default-target="true"/>
+ 		<sec:logout invalidate-session="true" delete-cookies="true" logout-success-url="/login.xhtml"/>
+		<sec:csrf disabled="true" />
+	</sec:http>
+	
+	<sec:authentication-manager alias="authenManager">
+		<sec:authentication-provider user-service-ref="securityDaoImpl">
+			
+		</sec:authentication-provider>
+	</sec:authentication-manager>
+	<beans:bean scope="singleton" id="LoginAction" class="com.stc.centraldatabase.action.user.LoginAction">
+		<beans:property name="authenManager" ref="authenManager" />
+	</beans:bean>
+	
+	
+</beans:beans>

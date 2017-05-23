@@ -4,7 +4,7 @@
 	xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-facesconfig_2_2.xsd"
 	version="2.2">
 	<application>
-
+	<el-resolver>org.springframework.web.jsf.el.SpringBeanFacesELResolver</el-resolver>
 		<action-listener>org.primefaces.application.DialogActionListener</action-listener>
 		<navigation-handler>org.primefaces.application.DialogNavigationHandler</navigation-handler>
 		<view-handler>org.primefaces.application.DialogViewHandler</view-handler>
@@ -32,7 +32,7 @@
 		</navigation-case>
 		<navigation-case>
 			<from-outcome>login</from-outcome>
-			<to-view-id>/view/login.xhtml</to-view-id>
+			<to-view-id>/login.xhtml</to-view-id>
 			<redirect />
 		</navigation-case>
 		
@@ -405,6 +405,42 @@
 		<navigation-case>		
 			<from-outcome>template_four_update</from-outcome>
 			<to-view-id>/view/template4/template_four_update.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		
+		<navigation-case>		
+			<from-outcome>template_one_popup</from-outcome>
+			<to-view-id>/view/template1/template_one_registration_popup.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		
+		<navigation-case>		
+			<from-outcome>template_two_popup</from-outcome>
+			<to-view-id>/view/template2/template_two_registration_popup.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		
+		<navigation-case>		
+			<from-outcome>template_three_popup</from-outcome>
+			<to-view-id>/view/template3/template_three_registration_popup.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		
+		<navigation-case>		
+			<from-outcome>template_four_popup</from-outcome>
+			<to-view-id>/view/template4/template_four_registration_popup.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		
+		<navigation-case>		
+			<from-outcome>template_five_popup</from-outcome>
+			<to-view-id>/view/template5/template_five_registration_popup.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		
+		<navigation-case>		
+			<from-outcome>template_six_popup</from-outcome>
+			<to-view-id>/view/template6/template_six_registration_popup.xhtml</to-view-id>
 			<redirect />
 		</navigation-case>
 	

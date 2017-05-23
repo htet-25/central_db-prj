@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stc.centraldatabase.user.mapper.SecurityMapper">
+	<resultMap id="UserDetailsMap" type="com.stc.centraldatabase.model.user.LoginUser">
+		<result property="id" column="ID" />
+		<result property="username" column="USER_ID" />
+		<result property="password" column="decrypt_password" />
+		<collection property="roles" ofType="String" select="getRoleList" column="USER_ID" />
+	</resultMap>
+	
+	<select id="loadUserByUserId" parameterType="String" resultMap="UserDetailsMap">
+		SELECT ID,USER_ID, CAST(AES_DECRYPT(PASSWORD, '01234567890') AS CHAR(50)) decrypt_password  FROM USERS_INFO
+		WHERE  USER_ID = #{username}
+	</select>
+	<select id="getRoleList" parameterType="String" resultType="String">
+		SELECT UR.ROLE_CODE FROM USERS_INFO UI, user_role UR WHERE UI.ROLE = UR.ROLE_ID AND UI.USER_ID = #{username};
+	</select>	
+</mapper>

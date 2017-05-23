@@ -24,7 +24,19 @@
 
 	</h:head>
 	<h:body>
-
+		
+		
+		<div id="statusIndicator">
+			<p:ajaxStatus style="width:16px;height:16px;">
+				<f:facet name="start">
+					<h:outputText value="Loading..." />
+					<h:graphicImage value="/images/loading.gif" />
+				</f:facet>
+				<f:facet name="complete">
+					<h:outputText value="" />
+				</f:facet>
+			</p:ajaxStatus>
+		</div>
 		
 		<div id="header">
 			<ui:include src="/common/header.xhtml" />

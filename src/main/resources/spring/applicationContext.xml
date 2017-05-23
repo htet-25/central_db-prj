@@ -20,46 +20,29 @@
 		http://www.springframework.org/schema/jms http://www.springframework.org/schema/jms/spring-jms-3.0.xsd
 		http://www.springframework.org/schema/task http://www.springframework.org/schema/task/spring-task-4.0.xsd">
 		
-	<context:component-scan base-package="com.tfmm.anticriminal" />
+	<context:component-scan base-package="com.stc" />
 	<context:annotation-config />
+	
+	<import resource="spring-security.xml"/>
 	
 	<mvc:annotation-driven />
 	<mvc:default-servlet-handler />
-	<websocket:message-broker
-		application-destination-prefix="/app,/sockjs">
-		<websocket:stomp-endpoint path="/receiveReport">
-			<websocket:sockjs />
-		</websocket:stomp-endpoint>
-
-		<websocket:simple-broker prefix="/report/,/queue" />
-	</websocket:message-broker>
-
-	<bean id="viewResolver"
-		class="org.springframework.web.servlet.view.InternalResourceViewResolver">
-		<property name="prefix">
-			<value>/</value>
-		</property>
-		<property name="suffix">
-			<value>.xhtml</value>
-		</property>
-	</bean>
-
-	<tx:annotation-driven transaction-manager="transactionManager" />
+	<aop:aspectj-autoproxy />
+	
+	
+		<tx:annotation-driven transaction-manager="transactionManager" />
 	<bean id="transactionManager"
 		class="org.springframework.jdbc.datasource.DataSourceTransactionManager">
 		<property name="dataSource" ref="dataSource" />
 	</bean>
-
-	<util:properties id="SQL_ERROR_CODE"
-		location="classpath:SQL_ERROR_CODE.properties" />
-
-	<bean id="hikariConfig" class="com.zaxxer.hikari.HikariConfig">
+	
+		<bean id="hikariConfig" class="com.zaxxer.hikari.HikariConfig">
 		<property name="dataSourceProperties">
 			<props>
-				<prop key="url">jdbc:mysql://localhost:3306/crm?useUnicode=yes&amp;characterEncoding=UTF-8
+				<prop key="url">jdbc:mysql://localhost:3306/stccentral?useUnicode=yes&amp;characterEncoding=UTF-8
 				</prop>
 				<prop key="user">root</prop>
-				<prop key="password">htetaungnaing</prop>
+				<prop key="password">root</prop>
 				<prop key="prepStmtCacheSize">250</prop>
 				<prop key="prepStmtCacheSqlLimit">2048</prop>
 				<prop key="cachePrepStmts">true</prop>
@@ -73,33 +56,32 @@
 		<property name="idleTimeout" value="30000" />
 	</bean>
 
-	<bean id="dataSource" class="com.zaxxer.hikari.HikariDataSource">
-		<constructor-arg ref="hikariConfig" />
+	<bean id="viewResolver"
+		class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+		<property name="prefix">
+			<value>/</value>
+		</property>
+		<property name="suffix">
+			<value>.xhtml</value>
+		</property>
 	</bean>
-
-	<!-- define the SqlSessionFactory -->
-	<bean id="sqlSessionFactory" class="org.mybatis.spring.SqlSessionFactoryBean">
+	
+		<bean id="sqlSessionFactory" class="org.mybatis.spring.SqlSessionFactoryBean">
 		<property name="dataSource" ref="dataSource" />
+		<property name="configLocation" value="classpath:mybatis-config.xml"/>
 	</bean>
-
+	
 	<bean id="sqlSession" class="org.mybatis.spring.SqlSessionTemplate">
 		<constructor-arg index="0" ref="sqlSessionFactory" />
 	</bean>
-
-	<!-- scan for mappers and let them be autowired -->
-	<bean class="org.mybatis.spring.mapper.MapperScannerConfigurer">
-		<property name="basePackage" value="com.tfmm.**.mapper" />
-		<property name="sqlSessionFactoryBeanName" value="sqlSessionFactory" />
+	
+		<bean id="dataSource" class="com.zaxxer.hikari.HikariDataSource">
+		<constructor-arg ref="hikariConfig" />
 	</bean>
 	
-	<!-- Scheduled config -->
-	<task:scheduled-tasks scheduler="synchronizeConfig">
-	    <task:scheduled ref="fileDeleteTriggerJob" method="deleteFileTrigger" cron="0 0 12 * * ?" />
-	    
-	    <task:scheduled ref="reportDataSynchronizeTriggerJob" method="syncReport" cron="0 0 00 * * ?" />
-	    <task:scheduled ref="wantedNoticeSynchronizeTriggerJob" method="syncWanted" cron="0 30 12 * * ?" />
-	</task:scheduled-tasks>
-	
-	<task:scheduler id="synchronizeConfig"/>
-	
+	<bean class="org.mybatis.spring.mapper.MapperScannerConfigurer">
+		<property name="basePackage" value="com.stc.centraldatabase.user.mapper" />
+		<property name="sqlSessionFactoryBeanName" value="sqlSessionFactory" />
+	</bean>
+
 </beans>

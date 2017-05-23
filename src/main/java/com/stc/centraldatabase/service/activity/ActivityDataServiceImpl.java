@@ -4,11 +4,12 @@ import com.stc.centraldatabase.mgr.activity.ActivityMgr;
 import com.stc.centraldatabase.model.activity.ActivityData;
 import com.stc.centraldatabase.model.activity.ActivitySearchData;
 import com.stc.centraldatabase.model.activity.ActivitySearchPaginateData;
+import com.stc.centraldatatbase.util.Result;
 
 public class ActivityDataServiceImpl implements ActivityDataService{
 
 	@Override
-	public boolean insertActivityData(ActivityData activity) {
+	public Result insertActivityData(ActivityData activity) {
 		return ActivityMgr.inserData(activity);
 	}
 

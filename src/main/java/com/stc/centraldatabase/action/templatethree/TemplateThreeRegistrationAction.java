@@ -35,7 +35,7 @@ public class TemplateThreeRegistrationAction implements Serializable{
 	String title;
 	String parentid;
 	DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
-
+	boolean isPopup = false;
 	
 
 	public String getTitle() {
@@ -79,8 +79,18 @@ public class TemplateThreeRegistrationAction implements Serializable{
 	public void init()  
 	{
 		this.templateThreeData = new TemplateThreeData();	
-		this.parentid = (String) FacesContext.getCurrentInstance().getExternalContext().getFlash().get("templateParentid");
-		this.title = (String) FacesContext.getCurrentInstance().getExternalContext().getFlash().get("templateTitle");
+		if(FacesContext.getCurrentInstance().getExternalContext().getFlash().get("templateParentid") != null)
+		{
+			this.parentid = (String) FacesContext.getCurrentInstance().getExternalContext().getFlash().get("templateParentid");
+			this.title = (String) FacesContext.getCurrentInstance().getExternalContext().getFlash().get("templateTitle");
+		}else
+		{
+			HttpSession session = SessionUtil.getSession();
+			this.title = session.getAttribute("templateTitle").toString();
+			this.parentid = session.getAttribute("templateParentid").toString();
+			isPopup = true;
+		}
+		
 		this.templateService = new TemplateThreeDataServiceImpl();
 		
 	}
@@ -113,11 +123,22 @@ public class TemplateThreeRegistrationAction implements Serializable{
 		templateThreeData.setParentid(Integer.parseInt(parentid));
 		if(templateService.insertTemplateOneData(templateThreeData))
 		{	
-			FacesContext.getCurrentInstance().getExternalContext().getFlash().put("templateParentid",  String.valueOf(templateThreeData.getParentid()));		
-			FacesContext.getCurrentInstance().getExternalContext().getFlash().put("templateTitle",  templateThreeData.getCode());
-			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "INFO!", "Template Three Register Successfully!"));
-			FacesContext.getCurrentInstance().getExternalContext().getFlash().setKeepMessages(true);
-			return "template_three_registration";
+			
+			if(isPopup)
+			{
+				FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "INFO!", "Template Three Register Successfully!"));
+				FacesContext.getCurrentInstance().getExternalContext().getFlash().setKeepMessages(true);
+				return "template_three_popup";
+			}				
+			else
+			{
+				FacesContext.getCurrentInstance().getExternalContext().getFlash().put("templateParentid",  String.valueOf(templateThreeData.getParentid()));		
+				FacesContext.getCurrentInstance().getExternalContext().getFlash().put("templateTitle",  templateThreeData.getCode());
+				FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "INFO!", "Template Three Register Successfully!"));
+				FacesContext.getCurrentInstance().getExternalContext().getFlash().setKeepMessages(true);
+				return "template_three_registration";
+			}
+				
 		}			
 		else
 		{
